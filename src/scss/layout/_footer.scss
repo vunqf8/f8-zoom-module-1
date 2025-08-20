@@ -1,0 +1,107 @@
+@use "../base";
+@use "../abstracts" as mixins;
+@use "../abstracts" as color;
+@use "../abstracts" as font;
+
+.footer {
+  background: color.$dark;
+  color: color.$white;
+
+  &__inner {
+    padding: 100px 0 28px;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 2fr;
+    gap: 30px;
+    padding-bottom: 55px;
+    line-height: 1.75;
+  }
+
+  &__heading {
+    font-size: 2rem;
+    font-family: font.$font-secondary;
+  }
+
+  &__list,
+  &__contact {
+    list-style: none;
+    margin-top: 24px;
+    color: color.$grey;
+    font-size: 1.6rem;
+  }
+
+  &__item,
+  &__contact {
+    a {
+      text-decoration: none;
+    }
+  }
+
+  &__item + &__item {
+    margin-top: 16px;
+  }
+
+  &__contact {
+    margin-top: 24px;
+    width: 237px;
+  }
+
+  &__iframe {
+    width: 100%;
+    max-width: 470px;
+    aspect-ratio: 235 / 134;
+    height: 100%;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    color: color.$white;
+  }
+
+  &__copyright {
+    color: color.$grey;
+  }
+
+  &__social {
+    display: flex;
+    gap: 12px;
+
+    .media {
+      &__link {
+        display: block;
+        text-decoration: none;
+
+        &:hover .media__group {
+          background: color.$primary;
+        }
+      }
+
+      &__group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        background: color.$social;
+        color: color.$white;
+        transition: background 0.2s linear;
+
+        &--active {
+          background: color.$primary;
+        }
+      }
+    }
+  }
+}

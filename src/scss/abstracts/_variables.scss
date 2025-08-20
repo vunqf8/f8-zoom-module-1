@@ -1,0 +1,33 @@
+$grid-breakpoints: (
+  xxl: 1400px,
+  xl: 1200px,
+  lg: 992px,
+  md: 768px,
+  sm: 576px,
+);
+
+// Font-family
+$font-primary: "Roboto Slab", sans-serif;
+$font-secondary: "Manrope", serif; // nếu heading dùng font khác
+
+// Font-size
+$fs-h1: 60px;
+$fs-h2: 42px;
+$fs-h3: 24px;
+$fs-h4: 22px;
+$fs-h5: 20px;
+$fs-subheading: 18px;
+$fs-btn: 16px;
+$fs-p1: 18px;
+$fs-p2: 16px;
+$fs-p3: 14px;
+
+// Font-weight
+$fw-800: 800;
+$fw-600: 600;
+$fw-500: 500;
+$fw-400: 400;
+
+// Line-height
+$lh-heading: 1.2;
+$lh-p: 1.6;

@@ -1,0 +1,125 @@
+@use "../base";
+@use "../abstracts" as mixins;
+@use "../abstracts" as color;
+@use "../abstracts" as font;
+
+.header {
+  background: color.$yellow-light;
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-decoration: none;
+  &-mobile {
+    display: none;
+  }
+
+  &__icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5px;
+    font-family: font.$font-primary;
+
+    span:first-of-type {
+      font-size: 2.4rem;
+      line-height: 0.6;
+      font-weight: 700;
+    }
+
+    span:last-of-type {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+  }
+}
+
+.nav {
+  .navbar {
+    font-family: font.$font-secondary;
+
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      padding: 15px 20px;
+      list-style: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+
+      &:hover:not(.navbar__item-active) {
+        font-weight: 400;
+        color: color.$primary;
+        transition: all 0.4s ease;
+
+        .navbar__icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    &__item-active {
+      font-weight: 600;
+      color: color.$primary;
+
+      .navbar__icon::before {
+        content: "\f077";
+      }
+    }
+
+    &__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    &__icon {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 600;
+      display: inline-block;
+      transform: rotate(0deg);
+      transition: transform 0.4s ease;
+      &::before {
+        content: "\f078";
+      }
+    }
+  }
+}
+
+.phone {
+  &__title {
+    font-size: 1.6rem;
+    font-weight: 400;
+  }
+
+  &__number {
+    a {
+      text-decoration: none;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+  }
+}
